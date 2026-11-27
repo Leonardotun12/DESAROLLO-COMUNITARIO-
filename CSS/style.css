@@ -1,4 +1,794 @@
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
+:root {
+  --forest: #173f35;
+  --deep: #102e29;
+  --green: #397b5d;
+  --mint: #dcebe1;
+  --cream: #f7f7f1;
+  --ink: #20312d;
+  --muted: #65736d;
+  --line: #e1e7df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.65;
+}
+
+.container {
+  width: min(1120px, calc(100% - 44px));
+  margin: auto;
+}
+
+/* ENCABEZADO CON FOTOGRAFÍA */
+
+.hero {
+  min-height: 650px;
+  position: relative;
+  color: white;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10,38,32,.91),
+      rgba(13,53,43,.62) 55%,
+      rgba(11,43,36,.18)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(9,34,29,.4),
+      transparent
+    ),
+    url('../imagenes/laguna-padre.jpeg') center 52% / cover;
+}
+
+/* NAVEGACIÓN */
+
+.nav {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.brand {
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.brand b {
+  font-weight: 700;
+  color: #b9ddc2;
+}
+
+.brand-icon {
+  font-size: 23px;
+  margin-right: 7px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 29px;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,.9);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: #b9ddc2;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  color: white;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* TEXTO DEL ENCABEZADO */
+
+.hero-content {
+  padding-top: 112px;
+  padding-bottom: 100px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: #c3dfc9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+.eyebrow.green {
+  color: var(--green);
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.8px;
+}
+
+h1 {
+  font-size: clamp(50px, 7vw, 82px);
+}
+
+h1 em, h2 em {
+  color: #a9d0b3;
+  font-weight: 600;
+}
+
+.hero-copy {
+  max-width: 510px;
+  margin: 24px 0 30px;
+  color: rgba(255,255,255,.84);
+  font-size: 16px;
+}
+
+.hero-note {
+  position: absolute;
+  right: max(22px, calc((100% - 1120px)/2));
+  bottom: 30px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,.7);
+}
+
+/* BOTONES */
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 23px;
+  border: 0;
+  border-radius: 3px;
+  padding: 14px 20px;
+  background: var(--forest);
+  color: white;
+  text-decoration: none;
+  font: 700 12px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.button:hover {
+  background: #28624c;
+  transform: translateY(-2px);
+}
+
+.button-light {
+  background: #f4f7ef;
+  color: var(--forest);
+}
+
+.button-light:hover {
+  background: white;
+}
+
+/* SECCIONES GENERALES */
+
+.section {
+  padding-top: 94px;
+  padding-bottom: 94px;
+}
+
+h2 {
+  font-size: clamp(34px, 4.2vw, 48px);
+}
+
+/* INTRODUCCIÓN */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.intro h2 em,
+.section-heading h2 em {
+  color: var(--green);
+}
+
+.intro > p {
+  color: var(--muted);
+  max-width: 490px;
+  font-size: 15px;
+}
+
+/* ACTIVIDADES */
+
+.activities {
+  background: var(--cream);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 38px;
+}
+
+.section-heading > p {
+  max-width: 390px;
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.activity-card {
+  background: white;
+  border: 1px solid #e9ede6;
+}
+
+.activity-art {
+  height: 165px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.activity-art span {
+  font-size: 54px;
+  filter: drop-shadow(0 5px 7px #183c3022);
+}
+
+.activity-art small {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: #49665a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.art-walk {
+  background: linear-gradient(140deg, #d7e7d9, #a9c8b0);
+}
+
+.art-family {
+  background: linear-gradient(140deg, #e9e3cf, #c9d7b9);
+}
+
+.art-birds {
+  background: linear-gradient(140deg, #c9e0df, #a5c6bb);
+}
+
+.art-bike {
+  background: linear-gradient(140deg, #dce4d0, #b4cba9);
+}
+
+.card-body {
+  padding: 20px 19px 22px;
+}
+
+.card-body h3,
+.rule h3,
+.form-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.card-body p,
+.rule p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 5px 9px;
+  background: #edf4ed;
+  color: #427252;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+/* HORARIOS Y ZONAS */
+
+.info-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 28px;
+  padding: 23px 26px;
+  background: #e8efe6;
+}
+
+.info-strip > div {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.strip-icon {
+  color: var(--green);
+  font-size: 25px;
+}
+
+.info-strip b {
+  font-size: 12px;
+}
+
+.info-strip p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.disclaimer,
+.legal-note {
+  color: #7c8981;
+  font-size: 10px;
+}
+
+.disclaimer {
+  margin: 13px 0 0;
+}
+
+/* REGLAMENTO */
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 45px;
+}
+
+.rule {
+  display: flex;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rule > span {
+  color: #77a184;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+}
+
+.rule p {
+  max-width: 400px;
+}
+
+/* EDUCACIÓN AMBIENTAL */
+
+.eco-section {
+  background: var(--deep);
+  color: white;
+}
+
+.eco-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 95px;
+}
+
+.eco-layout h2 em {
+  color: #a9d0b3;
+}
+
+.eco-lead {
+  max-width: 390px;
+  margin-top: 22px;
+  color: #c1d0c8;
+  font-size: 13px;
+}
+
+.eco-list article {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ffffff22;
+}
+
+.eco-list article:first-child {
+  border-top: 1px solid #ffffff22;
+}
+
+.eco-list b {
+  color: #b9d9bf;
+  font-size: 12px;
+}
+
+.eco-list p {
+  margin: 0;
+  color: #d1dbd5;
+  font-size: 11px;
+}
+
+.eco-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 35px;
+  margin-top: 65px;
+  padding-top: 27px;
+  border-top: 1px solid #ffffff2a;
+}
+
+.eco-actions div {
+  color: #e1eae3;
+  font-size: 12px;
+}
+
+.eco-actions span {
+  margin-right: 10px;
+  color: #a9d0b3;
+}
+
+.legal-note {
+  margin-top: 30px;
+  color: #a8b9af;
+}
+
+/* FORMULARIOS */
+
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.form-card {
+  padding: 25px 22px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 8px 25px #173f3508;
+}
+
+.form-number {
+  margin-bottom: 12px;
+  color: #6d9c7a;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+}
+
+.form-card > p {
+  min-height: 55px;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.form-card label {
+  display: block;
+  margin: 14px 0;
+  color: #34473e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.form-card input:not([type="checkbox"]),
+.form-card select,
+.form-card textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px 10px;
+  border: 1px solid #dce4dc;
+  border-radius: 2px;
+  outline: none;
+  background: #fbfcfa;
+  color: var(--ink);
+  font: 12px 'DM Sans', sans-serif;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  border-color: #6c9b78;
+  box-shadow: 0 0 0 3px #6c9b781a;
+}
+
+.form-card textarea {
+  resize: vertical;
+}
+
+.form-card .check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.check-label input {
+  margin-top: 2px;
+  accent-color: var(--green);
+}
+
+.form-card .button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.form-note {
+  display: block;
+  margin-top: 12px;
+  color: #87928b;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.form-feedback {
+  display: none;
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: #e8f2e9;
+  color: #24583b;
+  font-size: 13px;
+}
+
+.form-feedback.visible {
+  display: block;
+}
+
+/* UBICACIÓN */
+
+.location-section {
+  background: #f7f7f1;
+}
+
+.location-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.location-copy {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.location-panel {
+  padding: 35px;
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+}
+
+.location-pin {
+  color: var(--green);
+  font-size: 32px;
+}
+
+.location-panel h3 {
+  margin: 10px 0;
+  color: var(--forest);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+}
+
+.location-panel p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.location-note {
+  display: inline-block;
+  margin-top: 10px;
+  color: #829087;
+  font-size: 10px;
+}
+
+/* CIERRE */
+
+.closing {
+  padding: 78px 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13,48,39,.94),
+      rgba(13,48,39,.72)
+    ),
+    url('https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1800&q=80')
+    center / cover;
+  color: white;
+}
+
+.closing h2 {
+  margin-bottom: 27px;
+}
+
+.closing h2 em {
+  color: #b8d9c0;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+  padding: 28px 0;
+  background: #0b241f;
+  color: #dce7df;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-inner p,
+.footer-inner small {
+  color: #9eafa5;
+  font-size: 10px;
+}
+
+.footer-inner .brand {
+  font-size: 13px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 900px) {
+
+  .activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .forms-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .eco-layout {
+    gap: 40px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .container {
+    width: min(100% - 34px, 520px);
+  }
+
+  .hero {
+    min-height: 600px;
+  }
+
+  .nav {
+    height: 70px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    z-index: 5;
+    top: 70px;
+    left: 0;
+    right: 0;
+    padding: 20px 25px;
+    background: #12372e;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .hero-content {
+    padding-top: 115px;
+  }
+
+  .hero-copy {
+    font-size: 14px;
+  }
+
+  .hero-note {
+    left: 18px;
+    right: auto;
+    font-size: 8px;
+  }
+
+  .section {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+
+  .intro,
+  .eco-layout,
+  .location-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading > p {
+    margin-top: 16px;
+  }
+
+  .activity-grid,
+  .rules-grid,
+  .forms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-art {
+    height: 145px;
+  }
+
+  .info-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-list article {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .eco-actions {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+
+  .form-card > p {
+    min-height: auto;
+  }
+
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+
+
 /* UBICACIÓN Y RUTA */
 
 .location-layout {
